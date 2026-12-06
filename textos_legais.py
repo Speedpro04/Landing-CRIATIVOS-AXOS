@@ -69,13 +69,13 @@ TERMOS = f"""
 <p>Produzimos vídeos curtos verticais para redes sociais, com roteiro, legenda e narração, a partir da oferta da semana que o cliente informa. A página apresenta o serviço, e a contratação é combinada por WhatsApp e formalizada em contrato por escrito. Em caso de conflito, o contrato prevalece sobre estes termos.</p>
 
 <h2>2. Como funciona o pacote</h2>
-<ul><li>O pacote mensal tem 4 vídeos, 1 por semana, de 25 a 40 segundos, no formato 1080x1920.</li>
+<ul><li>Há três pacotes mensais: 4 vídeos (R$ 247,00), 6 vídeos (R$ 327,00) e 8 vídeos (R$ 397,00), de 25 a 40 segundos, no formato 1080x1920. No de 4, é 1 vídeo por semana; no de 6, são 4 semanas com 2 vídeos em duas delas; no de 8, são 2 por semana, e o segundo é outro formato da mesma oferta.</li>
 <li>Até segunda-feira, 12h, o cliente envia a oferta, o preço, as condições e o material da semana. A entrega é feita até quinta-feira.</li>
 <li>Material enviado depois do prazo é atendido em até 3 dias úteis; se não couber na semana, passa para a semana seguinte, sem acumular.</li>
 <li>Cada vídeo é feito na própria semana. Não produzimos vídeos de semanas futuras de forma antecipada.</li>
 <li>O pagamento do mês é adiantado, e a produção começa depois da confirmação.</li>
 <li>Vídeo novo ou refeito depois da entrega custa R$ 80,00 por vídeo. Erro nosso (texto, corte ou áudio) é corrigido sem custo.</li>
-<li>O valor do pacote é informado por escrito antes da contratação, e o que vale é o valor informado na proposta ou no contrato.</li></ul>
+<li>O valor vale como informado por escrito na proposta ou no contrato, e pode ser reajustado com aviso prévio.</li></ul>
 
 <h2>3. Responsabilidades do cliente</h2>
 <ul><li>Garantir que tem direito de usar fotos, vídeos, marcas, músicas e imagens de pessoas que enviar.</li>

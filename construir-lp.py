@@ -14,7 +14,7 @@ AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parents[2]
 URL = "https://criativos.axoshub.com/"
 ZAP = "5512997588791"
-PRECO = ""  # ex.: "R$ 297 por mês (valor de lançamento)". Vazio = "fale no WhatsApp".
+PRECO = "x"  # ex.: "R$ 297 por mês (valor de lançamento)". Vazio = "fale no WhatsApp".
 
 TITULO = "Criativos para Redes Sociais e Anúncios | Axos Hub"
 DESC = ("Serviço de criação de criativos para anúncios e redes sociais: 4 vídeos por mês com a sua "
@@ -40,8 +40,8 @@ FAQ = [
     ("Posso pedir algo diferente depois do vídeo entregue?",
      "Pode. Um vídeo novo ou refeito depois da entrega custa R$ 80,00 por vídeo. Erro nosso (texto errado, corte ou áudio) é corrigido sem custo."),
     ("O que vem no pacote?",
-     "4 vídeos por mês, 1 por semana, de 25 a 40 segundos no formato vertical 1080x1920, com roteiro, legenda pronta e narração. "
-     "O pagamento do mês é adiantado."),
+     "Há três pacotes mensais: 4 vídeos por R$ 247, 6 vídeos por R$ 327 e 8 vídeos por R$ 397. Todos têm vídeos de 25 a 40 segundos no formato vertical 1080x1920, com roteiro, legenda pronta e narração. "
+     "No pacote de 4, é 1 por semana. No de 6, são 4 semanas, com 2 vídeos em duas delas. No de 8, são 2 por semana, e o segundo é outro formato da mesma oferta. Não adiantamos vídeo de semana futura. O pagamento do mês é adiantado."),
     ("A voz dos vídeos é de uma pessoa?",
      "A narração é feita com voz de inteligência artificial. Quando a plataforma pedir, o vídeo deve ser marcado como conteúdo de IA, e nós avisamos como."),
     ("Preciso enviar fotos e vídeos do meu negócio?",
@@ -217,9 +217,15 @@ box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 8px rgba(29,25,21,.6)}
 @media(max-width:860px){.imob{grid-template-columns:1fr}}
 .lista{list-style:none;display:grid;gap:14px;margin:28px 0 32px}
 .lista li{display:flex;gap:14px;color:var(--text)}.lista li span{color:var(--muted)}
-.pac{max-width:760px;margin:44px auto 0;background:var(--surface);border:1px solid var(--gold);border-radius:var(--r);padding:clamp(26px,5vw,48px)}
-.pac h3{font-size:2.2rem;margin-bottom:6px}
-.pac ul{list-style:none;display:grid;gap:12px;margin:24px 0}
+.pacs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;align-items:stretch}
+.pac{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:clamp(24px,3vw,32px)}.pac.dest{border-color:var(--gold)}
+.pac h3{font-size:2rem;margin-bottom:4px}
+.pac .btn{margin-top:auto;justify-content:center}
+.pv{font:600 2.2rem/1.1 var(--display);color:var(--gold);margin:4px 0}.pv small{font:400 .85rem var(--sans);color:var(--muted)}
+.pac.dest{border-width:2px}.sel2{position:absolute;top:-12px;left:20px;background:var(--gold);color:#12100D;font:600 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:var(--r)}
+.pnota{text-align:center;color:var(--muted);font-size:.88rem;margin-top:24px}
+@media(max-width:900px){.pacs{grid-template-columns:1fr;max-width:480px;margin-inline:auto}}
+.pac ul{list-style:none;display:grid;gap:12px;margin:20px 0 24px}
 .pac li{display:flex;gap:12px}
 .preco{font-size:1.05rem;padding:16px 0;border-top:1px solid var(--border);margin-top:8px}
 .preco b{font-weight:600}
@@ -290,7 +296,7 @@ HTML = f"""<!doctype html>
 <h1>Criativos para redes sociais: <em>um vídeo novo toda semana.</em></h1>
 <p class="lead">Criamos criativos para anúncios e redes sociais com a oferta da semana. Você manda na segunda, e na quinta o vídeo vertical está pronto para o seu Instagram, o TikTok e o tráfego pago. Para imobiliárias, docerias, clínicas de estética, marcenarias e outros negócios.</p>
 <div class="ctas"><a class="btn" href="{ZAP_GERAL}" rel="noopener">{ico("zap")}Quero ver um exemplo</a><a class="btn o" href="#exemplos">Ver vídeos prontos</a></div>
-<p class="nota">4 vídeos por mês, 1 por semana. Narração com voz de IA.</p></div>
+<p class="nota">Pacotes de 4, 6 ou 8 vídeos por mês, a partir de R$ 247. Narração com voz de IA.</p></div>
 <div class="fw"><div class="fone"><video src="assets/nautica-yachts-atlas.mp4" poster="assets/nautica-yachts-atlas.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo vertical de exemplo, sem som"></video>
 </div><div class="sel">Segunda: você envia<small>Quinta: vídeo pronto</small></div></div></div></div></section>
 
@@ -310,7 +316,7 @@ HTML = f"""<!doctype html>
 <div class="passos">
 <div class="card rv"><h3>Criar criativos para anúncios</h3><p>Roteiro, narração, legenda e montagem de cada vídeo, feitos com a oferta que você mandar.</p></div>
 <div class="card rv"><h3>Criativos para tráfego pago</h3><p>Vídeo vertical 1080x1920, no formato dos anúncios de Reels, Stories e TikTok. Você sobe a campanha, e nós fazemos o criativo.</p></div>
-<div class="card rv"><h3>Serviço de criação de criativos, sem agência</h3><p>Pacote de 4 vídeos por mês, 1 por semana, com prazo fixo de entrega na quinta-feira.</p></div></div>
+<div class="card rv"><h3>Serviço de criação de criativos, sem agência</h3><p>Pacotes de 4, 6 ou 8 vídeos por mês, com prazo fixo de entrega na quinta-feira.</p></div></div>
 </div></section>
 
 <section id="exemplos" class="alt"><div class="w">
@@ -345,14 +351,22 @@ HTML = f"""<!doctype html>
 <div class="ni rv">{ico("mais")}<h3>E outros negócios</h3><p>Hamburgueria, restaurante, barbearia, pet shop. Pergunte pelo seu.</p></div></div>
 </div></section>
 
-<section id="pacote"><div class="w"><div style="text-align:center"><span class="k">O pacote</span><h2 class="rv">Pacote de criativos para anúncios: tudo o que vem <em>todo mês</em></h2></div>
-<div class="pac rv"><h3>4 vídeos por mês</h3><p style="color:var(--muted)">1 por semana, sempre com a oferta da semana.</p>
-<ul><li>{ico("check")}Roteiro e legenda prontos para postar</li><li>{ico("check")}Vídeo vertical de 25 a 40 segundos, 1080x1920</li><li>{ico("check")}Narração com voz de IA e legenda na tela</li><li>{ico("check")}Entrega toda quinta-feira</li><li>{ico("check")}Vídeo extra ou refeito depois de entregue: R$ 80,00 por vídeo</li></ul>
-{PRECO_HTML}<p style="color:var(--muted);font-size:.88rem;margin-bottom:24px">Pagamento do mês adiantado. Preço e informações do vídeo são sempre conferidos por você antes de publicar.</p>
-<a class="btn" href="{ZAP_GERAL}" rel="noopener">{ico("zap")}Pedir meu exemplo no WhatsApp</a></div></div></section>
-
-<section id="faq" class="alt"><div class="w"><div style="text-align:center"><span class="k">Dúvidas frequentes</span><h2 class="rv">Dúvidas sobre criar criativos para redes sociais e <em>anúncios</em></h2></div>
+<section id="faq"><div class="w"><div style="text-align:center"><span class="k">Dúvidas frequentes</span><h2 class="rv">Dúvidas sobre criar criativos para redes sociais e <em>anúncios</em></h2></div>
 <div class="faq">{faq_html()}</div></div></section>
+
+<section id="pacote" class="alt"><div class="w"><div style="text-align:center"><span class="k">Pacotes e valores</span><h2 class="rv">Pacote de criativos para anúncios: escolha quantos vídeos vêm <em>todo mês</em></h2></div>
+<div class="pacs">
+<div class="pac rv"><h3>4 vídeos</h3><p class="pv">R$ 247<small> por mês</small></p><p style="color:var(--muted)">R$ 61,75 por vídeo. 1 vídeo por semana.</p>
+<ul><li>{ico("check")}Roteiro e legenda prontos para postar</li><li>{ico("check")}Vídeo vertical de 25 a 40 s, 1080x1920</li><li>{ico("check")}Narração com voz de IA</li><li>{ico("check")}Entrega toda quinta-feira</li></ul>
+<a class="btn o" href="{ZAP_GERAL}" rel="noopener">Quero o de 4</a></div>
+<div class="pac dest rv"><span class="sel2">Mais escolhido</span><h3>6 vídeos</h3><p class="pv">R$ 327<small> por mês</small></p><p style="color:var(--muted)">R$ 54,50 por vídeo. 2 vídeos em duas das 4 semanas.</p>
+<ul><li>{ico("check")}Tudo do pacote de 4</li><li>{ico("check")}2 vídeos a mais, nas semanas de maior oferta</li><li>{ico("check")}Entrega toda quinta-feira</li><li>{ico("check")}Sem antecipar semana futura</li></ul>
+<a class="btn" href="{ZAP_GERAL}" rel="noopener">{ico("zap")}Quero o de 6</a></div>
+<div class="pac rv"><h3>8 vídeos</h3><p class="pv">R$ 397<small> por mês</small></p><p style="color:var(--muted)">R$ 49,63 por vídeo. 2 vídeos por semana.</p>
+<ul><li>{ico("check")}Tudo do pacote de 4</li><li>{ico("check")}O 2º vídeo da semana é outro formato da mesma oferta</li><li>{ico("check")}Entrega toda quinta-feira</li><li>{ico("check")}Sem antecipar semana futura</li></ul>
+<a class="btn o" href="{ZAP_GERAL}" rel="noopener">Quero o de 8</a></div></div>
+<p class="pnota">Vídeo extra ou refeito depois de entregue: R$ 80,00 por vídeo. Pagamento do mês adiantado. Preço e informações do vídeo são sempre conferidos por você antes de publicar.</p>
+</div></section>
 
 <section class="fim"><div class="w"><h2 class="rv">Sua oferta da semana já pode virar <em>criativo</em></h2>
 <p class="lead">Chame no WhatsApp, diga o seu segmento e veja um exemplo antes de decidir.</p>

@@ -76,9 +76,15 @@ box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 8px rgba(29,25,21,.6)}
 @media(max-width:860px){.imob{grid-template-columns:1fr}}
 .lista{list-style:none;display:grid;gap:14px;margin:28px 0 32px}
 .lista li{display:flex;gap:14px;color:var(--text)}.lista li span{color:var(--muted)}
-.pac{max-width:760px;margin:44px auto 0;background:var(--surface);border:1px solid var(--gold);border-radius:var(--r);padding:clamp(26px,5vw,48px)}
-.pac h3{font-size:2.2rem;margin-bottom:6px}
-.pac ul{list-style:none;display:grid;gap:12px;margin:24px 0}
+.pacs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;align-items:stretch}
+.pac{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:clamp(24px,3vw,32px)}.pac.dest{border-color:var(--gold)}
+.pac h3{font-size:2rem;margin-bottom:4px}
+.pac .btn{margin-top:auto;justify-content:center}
+.pv{font:600 2.2rem/1.1 var(--display);color:var(--gold);margin:4px 0}.pv small{font:400 .85rem var(--sans);color:var(--muted)}
+.pac.dest{border-width:2px}.sel2{position:absolute;top:-12px;left:20px;background:var(--gold);color:#12100D;font:600 .72rem var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:var(--r)}
+.pnota{text-align:center;color:var(--muted);font-size:.88rem;margin-top:24px}
+@media(max-width:900px){.pacs{grid-template-columns:1fr;max-width:480px;margin-inline:auto}}
+.pac ul{list-style:none;display:grid;gap:12px;margin:20px 0 24px}
 .pac li{display:flex;gap:12px}
 .preco{font-size:1.05rem;padding:16px 0;border-top:1px solid var(--border);margin-top:8px}
 .preco b{font-weight:600}
@@ -116,13 +122,13 @@ footer.mini{padding:30px 0}
 <p>Produzimos vídeos curtos verticais para redes sociais, com roteiro, legenda e narração, a partir da oferta da semana que o cliente informa. A página apresenta o serviço, e a contratação é combinada por WhatsApp e formalizada em contrato por escrito. Em caso de conflito, o contrato prevalece sobre estes termos.</p>
 
 <h2>2. Como funciona o pacote</h2>
-<ul><li>O pacote mensal tem 4 vídeos, 1 por semana, de 25 a 40 segundos, no formato 1080x1920.</li>
+<ul><li>Há três pacotes mensais: 4 vídeos (R$ 247,00), 6 vídeos (R$ 327,00) e 8 vídeos (R$ 397,00), de 25 a 40 segundos, no formato 1080x1920. No de 4, é 1 vídeo por semana; no de 6, são 4 semanas com 2 vídeos em duas delas; no de 8, são 2 por semana, e o segundo é outro formato da mesma oferta.</li>
 <li>Até segunda-feira, 12h, o cliente envia a oferta, o preço, as condições e o material da semana. A entrega é feita até quinta-feira.</li>
 <li>Material enviado depois do prazo é atendido em até 3 dias úteis; se não couber na semana, passa para a semana seguinte, sem acumular.</li>
 <li>Cada vídeo é feito na própria semana. Não produzimos vídeos de semanas futuras de forma antecipada.</li>
 <li>O pagamento do mês é adiantado, e a produção começa depois da confirmação.</li>
 <li>Vídeo novo ou refeito depois da entrega custa R$ 80,00 por vídeo. Erro nosso (texto, corte ou áudio) é corrigido sem custo.</li>
-<li>O valor do pacote é informado por escrito antes da contratação, e o que vale é o valor informado na proposta ou no contrato.</li></ul>
+<li>O valor vale como informado por escrito na proposta ou no contrato, e pode ser reajustado com aviso prévio.</li></ul>
 
 <h2>3. Responsabilidades do cliente</h2>
 <ul><li>Garantir que tem direito de usar fotos, vídeos, marcas, músicas e imagens de pessoas que enviar.</li>
