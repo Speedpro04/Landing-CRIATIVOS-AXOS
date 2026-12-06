@@ -149,7 +149,7 @@ CSS = """
 --display:'Cormorant Garamond',Georgia,serif;--sans:Montserrat,system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--bg);color:var(--text);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+body{overflow-x:clip;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 img,video{max-width:100%;display:block}
 a{color:inherit}
 .w{width:min(1120px,100% - 40px);margin-inline:auto}
@@ -168,10 +168,10 @@ font:700 .95rem var(--sans);text-decoration:none;border:0;cursor:pointer;transit
 .btn.o{background:transparent;color:var(--text);border:1px solid var(--border)}.btn.o:hover{border-color:var(--gold)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 header{position:sticky;top:0;z-index:20;background:rgba(18,16,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-header .w{display:flex;align-items:center;justify-content:space-between;min-height:64px}
-.logo{display:flex;align-items:center;text-decoration:none;background:#F2EBDD;padding:8px 14px;border-radius:4px}.logo img{height:32px;width:auto}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;padding-block:8px}
+.logo{display:flex;align-items:center;text-decoration:none}.logo{line-height:0}.logo img{width:207px;height:auto;max-width:62vw}
 nav{display:flex;gap:26px;align-items:center}nav a{font:500 .88rem var(--sans);text-decoration:none;color:var(--muted)}nav a:hover{color:var(--text)}
-@media(max-width:820px){nav a:not(.btn){display:none}}
+.mb{display:none;width:48px;height:48px;border:1px solid var(--border);background:transparent;border-radius:var(--r);cursor:pointer;place-items:center;color:var(--text)}.mb svg{width:24px;height:24px;stroke:var(--text);fill:none;stroke-width:2;stroke-linecap:round}@media(max-width:980px){.mb{display:grid}header nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 22px}header nav.open{display:flex}header nav a:not(.btn){display:block;padding:16px 4px;font-size:1rem;border-bottom:1px solid var(--border);color:var(--text)}header nav .btn{margin-top:18px;justify-content:center}header nav.fixo{display:flex;position:static;flex-direction:row;padding:0;border:0;background:none}header nav.fixo a:not(.btn){padding:0;border:0;font-size:.88rem}}
 .hero{padding:clamp(48px,8vw,96px) 0 clamp(64px,9vw,110px);position:relative;overflow:hidden}
 .hero:before{content:"";position:absolute;width:760px;height:760px;right:-200px;top:-120px;border-radius:50%;
 background:radial-gradient(circle,rgba(201,162,75,.16),transparent 66%);pointer-events:none}
@@ -179,12 +179,13 @@ background:radial-gradient(circle,rgba(201,162,75,.16),transparent 66%);pointer-
 @media(max-width:900px){.hg{grid-template-columns:1fr}}
 .hero p.lead{margin:24px 0 32px}.ctas{display:flex;gap:14px;flex-wrap:wrap}
 .nota{margin-top:20px;font-size:.84rem;color:var(--muted)}
-.fone{position:relative;width:min(300px,78vw);margin-inline:auto;aspect-ratio:9/19;border:2px solid var(--border);border-radius:4px;padding:10px;background:#000;
+.fw{justify-self:end;width:min(300px,78vw)}
+.fone{position:relative;width:100%;aspect-ratio:9/19;border:2px solid var(--border);border-radius:4px;padding:10px;background:#000;
 box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 8px rgba(29,25,21,.6)}
 .fone video{width:100%;height:100%;object-fit:cover;border-radius:2px}
-.sel{position:absolute;left:-26px;bottom:60px;background:var(--navy);border:1px solid var(--gold);border-radius:var(--r);padding:12px 16px;font:600 .8rem/1.3 var(--sans);box-shadow:0 14px 40px -14px #000}
+.sel{margin:26px auto 0;width:max-content;max-width:100%;text-align:center;background:var(--navy);border:1px solid var(--gold);border-radius:var(--r);padding:12px 18px;font:600 .82rem/1.35 var(--sans)}
 .sel small{display:block;color:var(--muted);font-weight:500}
-@media(max-width:900px){.sel{left:4px}}
+@media(max-width:900px){.fw{justify-self:center}.hero{text-align:left}}
 .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
 @media(max-width:820px){.passos{grid-template-columns:1fr}}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:30px}
@@ -208,8 +209,8 @@ box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 8px rgba(29,25,21,.6)}
 .ar img{border-radius:var(--r);border:1px solid var(--border);width:100%;height:auto}
 .aviso{font-size:.84rem;color:var(--muted);margin-top:18px}
 .nichos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:44px}
-@media(max-width:980px){.nichos{grid-template-columns:repeat(2,1fr)}}
-.ni{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px}
+@media(max-width:980px){.nichos{grid-template-columns:repeat(2,1fr)}}@media(max-width:400px){.nichos{grid-template-columns:1fr}}
+.ni{min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px}
 .ni h3{font-size:1.45rem}.ni p{color:var(--muted);font-size:.9rem;line-height:1.5}
 .ni.d{border-color:var(--gold);background:linear-gradient(160deg,var(--surface),var(--navy))}
 .imob{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -232,7 +233,7 @@ details p{padding:0 0 24px;color:var(--muted);max-width:70ch}
 .fim{text-align:center;padding:clamp(72px,10vw,130px) 0}
 .fim .lead{margin:20px auto 34px}
 footer{border-top:1px solid var(--border);padding:34px 0 110px;color:var(--muted);font-size:.84rem}
-footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer .w{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap;align-items:flex-start}footer .w span{flex:1 1 300px}footer .w span+span{text-align:right}@media(max-width:700px){footer .w span+span{text-align:left}}
 .fix{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px;background:rgba(18,16,13,.94);border-top:1px solid var(--border);display:none}
 .fix .btn{width:100%;justify-content:center}
 @media(max-width:700px){.fix{display:block}}
@@ -243,6 +244,12 @@ footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 JS = """
 const ev=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){const o=new IntersectionObserver(e=>e.forEach(i=>{if(i.isIntersecting){i.target.classList.add('on');o.unobserve(i.target)}}),{threshold:.12});ev.forEach(x=>o.observe(x))}else ev.forEach(x=>x.classList.add('on'));
+const mb=document.querySelector('.mb'),mn=document.getElementById('menu');
+if(mb&&mn){const fecha=()=>{mn.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menu')};
+mb.addEventListener('click',()=>{const a=mn.classList.toggle('open');mb.setAttribute('aria-expanded',a);mb.setAttribute('aria-label',a?'Fechar menu':'Abrir menu')});
+mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',fecha));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')fecha()});
+matchMedia('(min-width:981px)').addEventListener('change',fecha)}
 let atual=null;
 document.querySelectorAll('.tela').forEach(t=>{
   t.querySelector('.pl').addEventListener('click',()=>{
@@ -272,8 +279,9 @@ HTML = f"""<!doctype html>
 <style>{CSS}</style>
 <script type="application/ld+json">{JSONLD}</script>
 </head><body>
-<header><div class="w"><a class="logo" href="#topo" aria-label="Axos Hub Criativos, início"><img src="assets/logo-horizontal-clara.svg" width="125" height="32" alt="Axos Hub Criativos"></a>
-<nav aria-label="Principal"><a href="#como-funciona">Como funciona</a><a href="#exemplos">Exemplos</a><a href="#imobiliarias">Imobiliárias</a><a href="#pacote">Pacote</a><a href="#faq">Dúvidas</a>
+<header><div class="w"><a class="logo" href="#topo" aria-label="Axos Hub Criativos, início"><img src="assets/logo-horizontal-escura.svg" width="207" height="53" alt="Axos Hub Criativos"></a>
+<button class="mb" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<nav id="menu" aria-label="Principal"><a href="#como-funciona">Como funciona</a><a href="#exemplos">Exemplos</a><a href="#nichos">Para quem é</a><a href="#pacote">Pacote</a><a href="#faq">Dúvidas</a>
 <a class="btn" href="{ZAP_GERAL}" rel="noopener">{ico("zap")}WhatsApp</a></nav></div></header>
 
 <main id="topo">
@@ -283,8 +291,8 @@ HTML = f"""<!doctype html>
 <p class="lead">Criamos criativos para anúncios e redes sociais com a oferta da semana. Você manda na segunda, e na quinta o vídeo vertical está pronto para o seu Instagram, o TikTok e o tráfego pago. Para imobiliárias, docerias, clínicas de estética, marcenarias e outros negócios.</p>
 <div class="ctas"><a class="btn" href="{ZAP_GERAL}" rel="noopener">{ico("zap")}Quero ver um exemplo</a><a class="btn o" href="#exemplos">Ver vídeos prontos</a></div>
 <p class="nota">4 vídeos por mês, 1 por semana. Narração com voz de IA.</p></div>
-<div class="fone"><video src="assets/nautica-yachts-atlas.mp4" poster="assets/nautica-yachts-atlas.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo vertical de exemplo, sem som"></video>
-<div class="sel">Segunda: você envia<small>Quinta: vídeo pronto</small></div></div></div></section>
+<div class="fw"><div class="fone"><video src="assets/nautica-yachts-atlas.mp4" poster="assets/nautica-yachts-atlas.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo vertical de exemplo, sem som"></video>
+</div><div class="sel">Segunda: você envia<small>Quinta: vídeo pronto</small></div></div></div></div></section>
 
 <section id="como-funciona" class="alt"><div class="w">
 <span class="k">Como funciona</span><h2 class="rv">Como funciona o serviço de criação de criativos, <em>toda semana</em></h2>
@@ -382,8 +390,8 @@ def pagina_legal(slug, titulo, corpo):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{CSS}{CSS_LEGAL}</style></head><body>
-<header><div class="w"><a class="logo" href="./" aria-label="Axos Hub Criativos, início"><img src="assets/logo-horizontal-clara.svg" width="125" height="32" alt="Axos Hub Criativos"></a>
-<nav aria-label="Principal"><a href="./">Voltar à página inicial</a></nav></div></header>
+<header><div class="w"><a class="logo" href="./" aria-label="Axos Hub Criativos, início"><img src="assets/logo-horizontal-escura.svg" width="207" height="53" alt="Axos Hub Criativos"></a>
+<nav class="fixo" aria-label="Principal"><a href="./">Voltar à página inicial</a></nav></div></header>
 <main class="leg"><div class="w"><span class="k">Axos Hub · CNPJ 26998571000150</span><h1>{titulo}</h1>{corpo}</div></main>
 <footer class="mini"><div class="w"><span>Axos Hub · Criativos</span><span><a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso</a></span></div></footer>
 </body></html>"""
