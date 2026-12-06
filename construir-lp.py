@@ -1,0 +1,391 @@
+"""Gera a LP criativos.axoshub.com (index.html, robots.txt, sitemap.xml) e as artes leves.
+
+Uso: python -B construir-lp.py
+Paleta trocada a pedido do usuario (sem azul): grafite quente, marfim e dourado #C9A24B do token Axos. Fontes seguem os tokens. Raio de 4px em tudo, a pedido do usuario (o token diz 5px).
+Preco: nao aparece de proposito (decisao pendente). Para exibir, preencha PRECO abaixo.
+"""
+import json
+from html import escape
+from pathlib import Path
+
+from PIL import Image
+
+AQUI = Path(__file__).resolve().parent
+RAIZ = AQUI.parents[2]
+URL = "https://criativos.axoshub.com/"
+ZAP = "5512997588791"
+PRECO = ""  # ex.: "R$ 297 por mês (valor de lançamento)". Vazio = "fale no WhatsApp".
+
+TITULO = "Vídeos Semanais para Redes Sociais | Axos Hub Criativos"
+DESC = ("Pacote de 4 vídeos por mês para Instagram e TikTok, com a oferta da semana. "
+        "Para imobiliárias, docerias, clínicas de estética e marcenarias. Entrega toda quinta.")
+
+
+def zap(texto):
+    from urllib.parse import quote
+    return f"https://wa.me/{ZAP}?text={quote(texto)}"
+
+
+ZAP_GERAL = zap("Olá! Vi a página de vídeos semanais da Axos Hub e quero ver um exemplo para o meu negócio.")
+ZAP_IMOB = zap("Olá! Tenho uma imobiliária e quero ver um exemplo de vídeo semanal de imóvel em destaque.")
+
+FAQ = [
+    ("Como funciona a semana?",
+     "Toda segunda-feira, até as 12h, você envia a oferta da semana, o preço, as condições e as fotos ou vídeos do seu negócio. "
+     "Na quinta-feira o vídeo está pronto para você postar."),
+    ("E se eu não enviar a oferta na segunda?",
+     "O vídeo entra assim que o material chegar, em até 3 dias úteis. Se não couber na semana, passa para a semana seguinte, sem acumular."),
+    ("Vocês fazem vídeos adiantados, de várias semanas de uma vez?",
+     "Não. Cada vídeo é feito na própria semana, com a oferta daquela semana. É assim que o vídeo sempre fala do que está valendo agora."),
+    ("Posso pedir algo diferente depois do vídeo entregue?",
+     "Pode. Um vídeo novo ou refeito depois da entrega custa R$ 80,00 por vídeo. Erro nosso (texto errado, corte ou áudio) é corrigido sem custo."),
+    ("O que vem no pacote?",
+     "4 vídeos por mês, 1 por semana, de 25 a 40 segundos no formato vertical 1080x1920, com roteiro, legenda pronta e narração. "
+     "O pagamento do mês é adiantado."),
+    ("A voz dos vídeos é de uma pessoa?",
+     "A narração é feita com voz de inteligência artificial. Quando a plataforma pedir, o vídeo deve ser marcado como conteúdo de IA, e nós avisamos como."),
+    ("Preciso enviar fotos e vídeos do meu negócio?",
+     "Sim, o melhor resultado vem de material real do seu produto, do seu imóvel ou da sua obra. Quando não houver, usamos gráficos animados, "
+     "e imagens de banco só como ilustração, sem passar por depoimento."),
+    ("Vocês publicam nas minhas redes?",
+     "Não. Entregamos o arquivo pronto e a legenda, e a publicação é sua. Assim você mantém o controle do perfil."),
+    ("Vocês garantem vendas ou mais seguidores?",
+     "Não. Nós produzimos e entregamos os vídeos. O resultado depende da sua oferta, do seu público e de como você divulga."),
+    ("Quem confere preço e informações do vídeo?",
+     "Você. Preço, oferta, prazo e disponibilidade vão no vídeo exatamente como você escreveu, e a conferência final é sua antes de publicar."),
+    ("Atendem clínicas de estética e outros segmentos regulados?",
+     "Atendemos, seguindo as regras do conselho da profissão: sem promessa de resultado e sem imagem de paciente sem autorização escrita. "
+     "Quem responde pela publicidade é a clínica, e pedimos o registro do responsável técnico no briefing."),
+    ("Como eu começo?",
+     "Chame no WhatsApp, peça um exemplo para o seu segmento e preencha o briefing em PDF. Depois do pagamento do mês, a produção começa na semana seguinte."),
+]
+
+EXEMPLOS = [
+    ("nautica-yachts-atlas", "Marinas e náutica", "Plataforma de custódia digital para marinas", "26 s"),
+    ("software-axos-fluxo", "Software e serviços", "Fluxo contínuo de relatórios de obra", "35 s"),
+    ("familia-help-sos", "Família e cuidado", "História ilustrativa, sem depoimento", "26 s"),
+    ("software-axos-sexta", "Software e serviços", "Quando o cliente pede o laudo antigo", "22 s"),
+    ("seguranca-help-sos", "Segurança", "Aviso rápido para a família", "20 s"),
+    ("papel-digital-axos", "Software e serviços", "Do papel ao digital", "29 s"),
+]
+ARTES = [("01-gancho", "Arte de feed 4:5, gancho"), ("02-oferta", "Arte de feed 4:5, oferta"),
+         ("03-como-funciona", "Arte de feed 4:5, como funciona")]
+
+ICONES = {
+    "imob": '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+    "doce": '<path d="M5 13h14l-1.5 7h-11z"/><path d="M7 13a5 5 0 0110 0"/><path d="M12 6V3"/>',
+    "estetica": '<path d="M12 3c3 4 5 6.5 5 10a5 5 0 01-10 0c0-3.5 2-6 5-10z"/><path d="M9.5 14a2.5 2.5 0 002.5 2.5"/>',
+    "marcenaria": '<path d="M4 20l9-9"/><path d="M12 5l7 7"/><path d="M10 7l7 7-3 3-7-7z"/><path d="M4 20h4"/>',
+    "mais": '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+    "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    "zap": '<path d="M12 3a9 9 0 00-7.7 13.6L3 21l4.5-1.2A9 9 0 1012 3z"/><path d="M8.5 9.5c.5 3 3 5.5 6 6l1.3-1.6-2-1-1 .8c-1-.4-2-1.4-2.4-2.4l.8-1-1-2z"/>',
+    "cal": '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    "play": '<path d="M8 5l11 7-11 7z"/>',
+}
+
+
+def ico(nome, cls="ico"):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true">{ICONES[nome]}</svg>'
+
+
+def artes_leves():
+    for nome, _ in ARTES:
+        Image.open(RAIZ / f"{nome}.png").convert("RGB").resize((540, 675), Image.LANCZOS).save(
+            AQUI / "assets" / f"arte-{nome}.jpg", quality=84, optimize=True)
+
+
+def faq_html():
+    return "".join(f'<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q, a in FAQ)
+
+
+def exemplos_html():
+    out = []
+    for slug, nicho, desc, dur in EXEMPLOS:
+        out.append(f'''<figure class="ex"><div class="tela" data-video="assets/{slug}.mp4">
+<img src="assets/{slug}.jpg" width="540" height="960" loading="lazy" alt="Quadro do vídeo de exemplo: {escape(desc)}">
+<button class="pl" type="button" aria-label="Assistir ao vídeo de exemplo: {escape(desc)}">{ico("play")}</button></div>
+<figcaption><b>{escape(nicho)}</b><span>{escape(desc)} · {dur}</span></figcaption></figure>''')
+    return "".join(out)
+
+
+def artes_html():
+    return "".join(f'<figure class="ar"><img src="assets/arte-{n}.jpg" width="540" height="675" loading="lazy" alt="{escape(d)}">'
+                   f'<figcaption>{escape(d)}</figcaption></figure>' for n, d in ARTES)
+
+
+JSONLD = json.dumps({"@context": "https://schema.org", "@graph": [
+    {"@type": "Organization", "@id": "https://axoshub.com/#org", "name": "Axos Hub", "url": "https://axoshub.com/", "taxID": "26998571000150"},
+    {"@type": "Service", "name": "Vídeos semanais para redes sociais", "provider": {"@id": "https://axoshub.com/#org"},
+     "serviceType": "Produção de vídeos curtos e criativos para redes sociais", "areaServed": {"@type": "Country", "name": "Brasil"},
+     "audience": {"@type": "BusinessAudience", "audienceType": "Imobiliárias, docerias, clínicas de estética e marcenarias"},
+     "description": DESC, "url": URL},
+    {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q,
+                                          "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
+], }, ensure_ascii=False)
+
+PRECO_HTML = (f'<p class="preco"><b>{escape(PRECO)}</b></p>' if PRECO else
+              '<p class="preco"><b>Valor de lançamento:</b> fale com a gente no WhatsApp.</p>')
+
+CSS = """
+:root{--navy:#1A1612;--gold:#C9A24B;--bg:#12100D;--surface:#1D1915;--border:#3A3128;--text:#F2EBDD;--muted:#B8AD9C;--r:4px;
+--display:'Cormorant Garamond',Georgia,serif;--sans:Montserrat,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+.ico{width:26px;height:26px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;letter-spacing:-.01em}
+h1{font-size:clamp(2.7rem,7vw,5rem)}h2{font-size:clamp(2.1rem,4.6vw,3.3rem)}h3{font-size:1.7rem}
+em{color:var(--gold);font-style:italic}
+.k{font:600 .78rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:block}
+.lead{color:var(--muted);font-size:1.12rem;max-width:58ch}
+section{padding:clamp(64px,10vw,120px) 0}
+.alt{background:linear-gradient(180deg,var(--navy),var(--bg))}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:var(--r);background:var(--gold);color:#12100D;
+font:700 .95rem var(--sans);text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px rgba(201,162,75,.6)}
+.btn .ico{stroke:#12100D}
+.btn.o{background:transparent;color:var(--text);border:1px solid var(--border)}.btn.o:hover{border-color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{position:sticky;top:0;z-index:20;background:rgba(18,16,13,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+header .w{display:flex;align-items:center;justify-content:space-between;min-height:64px}
+.logo{display:flex;align-items:center;text-decoration:none;background:#F2EBDD;padding:8px 14px;border-radius:4px}.logo img{height:32px;width:auto}
+nav{display:flex;gap:26px;align-items:center}nav a{font:500 .88rem var(--sans);text-decoration:none;color:var(--muted)}nav a:hover{color:var(--text)}
+@media(max-width:820px){nav a:not(.btn){display:none}}
+.hero{padding:clamp(48px,8vw,96px) 0 clamp(64px,9vw,110px);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:760px;height:760px;right:-200px;top:-120px;border-radius:50%;
+background:radial-gradient(circle,rgba(201,162,75,.16),transparent 66%);pointer-events:none}
+.hg{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+@media(max-width:900px){.hg{grid-template-columns:1fr}}
+.hero p.lead{margin:24px 0 32px}.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.nota{margin-top:20px;font-size:.84rem;color:var(--muted)}
+.fone{position:relative;width:min(300px,78vw);margin-inline:auto;aspect-ratio:9/19;border:2px solid var(--border);border-radius:4px;padding:10px;background:#000;
+box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 8px rgba(29,25,21,.6)}
+.fone video{width:100%;height:100%;object-fit:cover;border-radius:2px}
+.sel{position:absolute;left:-26px;bottom:60px;background:var(--navy);border:1px solid var(--gold);border-radius:var(--r);padding:12px 16px;font:600 .8rem/1.3 var(--sans);box-shadow:0 14px 40px -14px #000}
+.sel small{display:block;color:var(--muted);font-weight:500}
+@media(max-width:900px){.sel{left:4px}}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+@media(max-width:820px){.passos{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:30px}
+.card .n{font:600 3.4rem/1 var(--display);color:var(--gold);display:block;margin-bottom:10px}
+.card h3{margin-bottom:8px}.card p{color:var(--muted);font-size:.98rem}
+.mes{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px}
+@media(max-width:820px){.mes{grid-template-columns:repeat(2,1fr)}}
+.mes div{border-top:2px solid var(--gold);background:var(--surface);padding:18px;border-radius:0 0 var(--r) var(--r);font-size:.92rem;color:var(--muted)}
+.mes b{display:block;color:var(--text);font:600 1.5rem var(--display);margin-bottom:2px}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.trilho{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-color:var(--border) transparent}
+.ex{flex:0 0 min(250px,68vw);scroll-snap-align:start}
+.tela{position:relative;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;border:1px solid var(--border);background:#000}
+.tela img,.tela video{width:100%;height:100%;object-fit:cover}
+.pl{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:4px;background:rgba(18,16,13,.82);border:1px solid var(--gold);cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.pl:hover{transform:scale(1.08)}.pl .ico{width:26px;height:26px;fill:var(--gold);margin-left:3px}
+.ex figcaption,.ar figcaption{margin-top:12px;font-size:.86rem;color:var(--muted)}
+.ex figcaption b{display:block;color:var(--text);font-size:.92rem}
+.artes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+@media(max-width:700px){.artes{grid-template-columns:1fr}}
+.ar img{border-radius:var(--r);border:1px solid var(--border);width:100%;height:auto}
+.aviso{font-size:.84rem;color:var(--muted);margin-top:18px}
+.nichos{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:44px}
+@media(max-width:980px){.nichos{grid-template-columns:repeat(2,1fr)}}
+.ni{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px}
+.ni h3{font-size:1.45rem}.ni p{color:var(--muted);font-size:.9rem;line-height:1.5}
+.ni.d{border-color:var(--gold);background:linear-gradient(160deg,var(--surface),var(--navy))}
+.imob{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:860px){.imob{grid-template-columns:1fr}}
+.lista{list-style:none;display:grid;gap:14px;margin:28px 0 32px}
+.lista li{display:flex;gap:14px;color:var(--text)}.lista li span{color:var(--muted)}
+.pac{max-width:760px;margin:44px auto 0;background:var(--surface);border:1px solid var(--gold);border-radius:var(--r);padding:clamp(26px,5vw,48px)}
+.pac h3{font-size:2.2rem;margin-bottom:6px}
+.pac ul{list-style:none;display:grid;gap:12px;margin:24px 0}
+.pac li{display:flex;gap:12px}
+.preco{font-size:1.05rem;padding:16px 0;border-top:1px solid var(--border);margin-top:8px}
+.preco b{font-weight:600}
+details{border-bottom:1px solid var(--border)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;min-height:48px;font:600 1.05rem/1.4 var(--sans)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--gold);font:400 1.8rem/1 var(--sans);flex:none}
+details[open] summary:after{content:"−"}
+details p{padding:0 0 24px;color:var(--muted);max-width:70ch}
+.faq{max-width:860px;margin:40px auto 0}
+.fim{text-align:center;padding:clamp(72px,10vw,130px) 0}
+.fim .lead{margin:20px auto 34px}
+footer{border-top:1px solid var(--border);padding:34px 0 110px;color:var(--muted);font-size:.84rem}
+footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.fix{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px;background:rgba(18,16,13,.94);border-top:1px solid var(--border);display:none}
+.fix .btn{width:100%;justify-content:center}
+@media(max-width:700px){.fix{display:block}}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+"""
+
+JS = """
+const ev=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){const o=new IntersectionObserver(e=>e.forEach(i=>{if(i.isIntersecting){i.target.classList.add('on');o.unobserve(i.target)}}),{threshold:.12});ev.forEach(x=>o.observe(x))}else ev.forEach(x=>x.classList.add('on'));
+let atual=null;
+document.querySelectorAll('.tela').forEach(t=>{
+  t.querySelector('.pl').addEventListener('click',()=>{
+    if(atual&&atual!==t){atual.querySelector('video')?.pause();atual.classList.remove('rodando');atual.querySelector('.pl').hidden=false}
+    let v=t.querySelector('video');
+    if(!v){v=document.createElement('video');v.src=t.dataset.video;v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');t.querySelector('img').after(v);
+      v.addEventListener('ended',()=>{t.querySelector('.pl').hidden=false})}
+    t.querySelector('.pl').hidden=true;v.play();atual=t;
+  });
+});
+"""
+
+HTML = f"""<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(TITULO)}</title>
+<meta name="description" content="{escape(DESC)}">
+<link rel="canonical" href="{URL}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#12100D"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="shortcut icon" href="assets/favicon.ico"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="Axos Hub">
+<meta property="og:title" content="{escape(TITULO)}"><meta property="og:description" content="{escape(DESC)}">
+<meta property="og:url" content="{URL}"><meta property="og:image" content="{URL}assets/og-criativos.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>{CSS}</style>
+<script type="application/ld+json">{JSONLD}</script>
+</head><body>
+<header><div class="w"><a class="logo" href="#topo" aria-label="Axos Hub Criativos, início"><img src="assets/logo-horizontal-clara.svg" width="125" height="32" alt="Axos Hub Criativos"></a>
+<nav aria-label="Principal"><a href="#como-funciona">Como funciona</a><a href="#exemplos">Exemplos</a><a href="#imobiliarias">Imobiliárias</a><a href="#pacote">Pacote</a><a href="#faq">Dúvidas</a>
+<a class="btn" href="{ZAP_GERAL}" rel="noopener">{ico("zap")}WhatsApp</a></nav></div></header>
+
+<main id="topo">
+<section class="hero"><div class="w hg"><div>
+<span class="k">Vídeos curtos para redes sociais</span>
+<h1>Toda semana uma oferta nova. <em>Um vídeo novo para ela.</em></h1>
+<p class="lead">Você manda a oferta da semana na segunda. Na quinta, o vídeo vertical está pronto para o seu Instagram e o TikTok. Para imobiliárias, docerias, clínicas de estética, marcenarias e outros negócios.</p>
+<div class="ctas"><a class="btn" href="{ZAP_GERAL}" rel="noopener">{ico("zap")}Quero ver um exemplo</a><a class="btn o" href="#exemplos">Ver vídeos prontos</a></div>
+<p class="nota">4 vídeos por mês, 1 por semana. Narração com voz de IA.</p></div>
+<div class="fone"><video src="assets/nautica-yachts-atlas.mp4" poster="assets/nautica-yachts-atlas.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo vertical de exemplo, sem som"></video>
+<div class="sel">Segunda: você envia<small>Quinta: vídeo pronto</small></div></div></div></section>
+
+<section id="como-funciona" class="alt"><div class="w">
+<span class="k">Como funciona</span><h2 class="rv">Uma rotina simples, <em>toda semana</em></h2>
+<p class="lead rv">Sua oferta muda, e o vídeo muda junto. Sem você ter que entender de edição, roteiro ou narração.</p>
+<div class="passos">
+<div class="card rv"><span class="n">1</span><h3>Segunda: você envia</h3><p>Oferta da semana, preço, condições, fotos e vídeos do seu negócio, até as 12h, por um formulário curto.</p></div>
+<div class="card rv"><span class="n">2</span><h3>Terça e quarta: produzimos</h3><p>Roteiro, narração, legenda e montagem do vídeo vertical de 25 a 40 segundos.</p></div>
+<div class="card rv"><span class="n">3</span><h3>Quinta: você posta</h3><p>Entregamos o arquivo e a legenda. Você confere e publica quando quiser, no seu perfil.</p></div></div>
+<div class="mes" aria-label="Exemplo de como fica um mês"><div><b>Semana 1</b>Oferta de abertura</div><div><b>Semana 2</b>Produto ou imóvel em destaque</div><div><b>Semana 3</b>Bastidores ou dica</div><div><b>Semana 4</b>Chamada para o contato</div></div>
+</div></section>
+
+<section id="exemplos"><div class="w">
+<div class="cab"><div><span class="k">Exemplos reais</span><h2 class="rv">Vídeos que o estúdio <em>já fez</em></h2></div>
+<a class="btn o" href="{ZAP_GERAL}" rel="noopener">Quero um para o meu segmento</a></div>
+<div class="trilho" role="list">{exemplos_html()}</div>
+<div class="artes">{artes_html()}</div>
+<p class="aviso">Exemplos dos produtos da própria Axos Hub e de parceiros, mostrando o estilo de edição. Imagens ilustrativas e narração com voz gerada por IA. Nenhum exemplo é depoimento de cliente.</p>
+</div></section>
+
+<section id="imobiliarias" class="alt"><div class="w imob"><div>
+<span class="k">Para imobiliárias e corretores</span>
+<h2 class="rv">Um imóvel em destaque <em>por semana</em>, um vídeo para cada um</h2>
+<p class="lead rv" style="margin-top:20px">Quem vende imóvel precisa de conteúdo todo dia, e o imóvel em destaque muda toda semana. O vídeo mostra o imóvel que está disponível agora, com os dados que você informar.</p>
+<ul class="lista">
+<li>{ico("check")}<div>Você envia fotos e vídeos do imóvel, valor e condições. <span>O valor vai como você escreveu.</span></div></li>
+<li>{ico("check")}<div>O CRECI do corretor ou da imobiliária aparece no vídeo e na legenda.</div></li>
+<li>{ico("check")}<div>Só entra imóvel disponível, com autorização do proprietário para divulgar.</div></li>
+<li>{ico("check")}<div>Sem promessa de valorização ou de aprovação de financiamento.</div></li></ul>
+<a class="btn" href="{ZAP_IMOB}" rel="noopener">{ico("zap")}Quero um exemplo para imobiliária</a></div>
+<div class="card" style="padding:36px"><span class="k">Briefing da semana, em 5 campos</span>
+<ul class="lista" style="margin:10px 0 0"><li>{ico("cal")}Imóvel em destaque e bairro</li><li>{ico("cal")}Valor e condições de pagamento</li><li>{ico("cal")}Fotos e vídeos do imóvel</li><li>{ico("cal")}CRECI e contato da chamada</li><li>{ico("cal")}Algo que não pode aparecer</li></ul></div>
+</div></section>
+
+<section id="nichos"><div class="w">
+<span class="k">Para quem é</span><h2 class="rv">Negócios que têm <em>oferta nova</em> toda semana</h2>
+<div class="nichos">
+<div class="ni d rv">{ico("imob")}<h3>Imobiliárias</h3><p>Imóvel em destaque, lançamento e plantão de vendas.</p></div>
+<div class="ni rv">{ico("doce")}<h3>Docerias</h3><p>Produto da semana, encomendas e datas como Páscoa e Natal.</p></div>
+<div class="ni rv">{ico("estetica")}<h3>Clínicas de estética</h3><p>Divulgação de serviço, seguindo as regras do conselho.</p></div>
+<div class="ni rv">{ico("marcenaria")}<h3>Marcenarias</h3><p>Projeto entregue, ambiente do mês e chamada para orçamento.</p></div>
+<div class="ni rv">{ico("mais")}<h3>E outros</h3><p>Hamburgueria, restaurante, barbearia, pet shop. Pergunte pelo seu.</p></div></div>
+</div></section>
+
+<section id="pacote" class="alt"><div class="w"><div style="text-align:center"><span class="k">O pacote</span><h2 class="rv">Tudo o que vem <em>todo mês</em></h2></div>
+<div class="pac rv"><h3>4 vídeos por mês</h3><p style="color:var(--muted)">1 por semana, sempre com a oferta da semana.</p>
+<ul><li>{ico("check")}Roteiro e legenda prontos para postar</li><li>{ico("check")}Vídeo vertical de 25 a 40 segundos, 1080x1920</li><li>{ico("check")}Narração com voz de IA e legenda na tela</li><li>{ico("check")}Entrega toda quinta-feira</li><li>{ico("check")}Vídeo extra ou refeito depois de entregue: R$ 80,00 por vídeo</li></ul>
+{PRECO_HTML}<p style="color:var(--muted);font-size:.88rem;margin-bottom:24px">Pagamento do mês adiantado. Preço e informações do vídeo são sempre conferidos por você antes de publicar.</p>
+<a class="btn" href="{ZAP_GERAL}" rel="noopener">{ico("zap")}Pedir meu exemplo no WhatsApp</a></div></div></section>
+
+<section id="faq"><div class="w"><div style="text-align:center"><span class="k">Dúvidas frequentes</span><h2 class="rv">Antes de <em>começar</em></h2></div>
+<div class="faq">{faq_html()}</div></div></section>
+
+<section class="fim alt"><div class="w"><h2 class="rv">Sua oferta da semana já pode virar <em>vídeo</em></h2>
+<p class="lead">Chame no WhatsApp, diga o seu segmento e veja um exemplo antes de decidir.</p>
+<a class="btn" href="{ZAP_GERAL}" rel="noopener">{ico("zap")}Chamar no WhatsApp</a></div></section>
+</main>
+
+<footer><div class="w"><span>Axos Hub · CNPJ 26998571000150 · Criativos · Pindamonhangaba, atendimento online para todo o Brasil</span>
+<span>Narração com voz de IA. Imagens dos exemplos são ilustrativas. <a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso</a> · <a href="https://axoshub.com/">axoshub.com</a></span></div></footer>
+<div class="fix"><a class="btn" href="{ZAP_GERAL}" rel="noopener">{ico("zap")}Quero ver um exemplo</a></div>
+<script>{JS}</script></body></html>"""
+
+(AQUI / "assets").mkdir(exist_ok=True)
+artes_leves()
+(AQUI / "index.html").write_text(HTML, encoding="utf-8")
+(AQUI / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {URL}sitemap.xml\n", encoding="utf-8")
+(AQUI / "sitemap.xml").write_text(
+    f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{URL}</loc></url><url><loc>{URL}privacidade.html</loc></url><url><loc>{URL}termos.html</loc></url></urlset>\n',
+    encoding="utf-8")
+CSS_LEGAL = """
+.leg{padding:clamp(40px,7vw,90px) 0}.leg .w{max-width:820px}
+.leg h1{font-size:clamp(2.4rem,6vw,3.8rem);margin:8px 0 24px}.leg h2{font-size:1.9rem;margin:40px 0 10px;color:var(--text)}
+.leg h3{font:600 1.05rem var(--sans);margin:18px 0 6px;color:var(--gold)}.leg p,.leg li{color:var(--muted);margin-bottom:12px}
+.leg .lead{margin-bottom:10px;max-width:none}.leg ul{padding-left:22px}.leg a{color:var(--gold)}
+.leg table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.92rem}
+.leg th,.leg td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top;color:var(--muted)}.leg th{color:var(--text);background:var(--surface)}
+footer.mini{padding:30px 0}
+"""
+
+
+def pagina_legal(slug, titulo, corpo):
+    desc = f"{titulo} da Axos Hub Criativos (CNPJ 26998571000150)."
+    html = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{titulo} | Axos Hub Criativos</title><meta name="description" content="{desc}"><link rel="canonical" href="{URL}{slug}.html">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#12100D"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png"><link rel="shortcut icon" href="assets/favicon.ico"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>{CSS}{CSS_LEGAL}</style></head><body>
+<header><div class="w"><a class="logo" href="./" aria-label="Axos Hub Criativos, início"><img src="assets/logo-horizontal-clara.svg" width="125" height="32" alt="Axos Hub Criativos"></a>
+<nav aria-label="Principal"><a href="./">Voltar à página inicial</a></nav></div></header>
+<main class="leg"><div class="w"><span class="k">Axos Hub · CNPJ 26998571000150</span><h1>{titulo}</h1>{corpo}</div></main>
+<footer class="mini"><div class="w"><span>Axos Hub · Criativos</span><span><a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso</a></span></div></footer>
+</body></html>"""
+    (AQUI / f"{slug}.html").write_text(html, encoding="utf-8")
+
+
+def og():
+    from playwright.sync_api import sync_playwright
+    h = """<style>body{margin:0;width:1200px;height:630px;background:radial-gradient(circle at 85% 10%,#3A3128,#12100D 62%);color:#F2EBDD;font-family:Georgia,serif;display:flex;flex-direction:column;justify-content:center;padding:0 80px;box-sizing:border-box}
+b{font:700 24px Arial;letter-spacing:8px}i{color:#C9A24B}h1{font-size:84px;line-height:1.05;margin:26px 0;font-weight:600}p{font:500 28px Arial;color:#B8AD9C;margin:0}
+img{position:absolute;right:90px;top:70px;width:290px;border:2px solid #3A3128;border-radius:4px}</style>
+<b>AXOS HUB <span style="color:#C9A24B">CRIATIVOS</span></b><h1>Toda semana,<br>um <i>vídeo novo</i><br>para a sua oferta</h1><p>4 vídeos por mês · entrega toda quinta</p>
+<img src="assets/nautica-yachts-atlas.jpg">"""
+    tmp = AQUI / "_og.html"
+    tmp.write_text(h, encoding="utf-8")
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": 1200, "height": 630})
+        pg.goto(tmp.as_uri())
+        pg.screenshot(path=str(AQUI / "assets" / "og-criativos.jpg"), type="jpeg", quality=88)
+        b.close()
+    tmp.unlink()
+
+
+from textos_legais import PRIVACIDADE, TERMOS
+pagina_legal("privacidade", "Política de Privacidade", PRIVACIDADE)
+pagina_legal("termos", "Termos de Uso", TERMOS)
+pagina_legal("404", "Página não encontrada", '<p class="lead">O endereço que você abriu não existe. <a href="./">Voltar para a página inicial</a>.</p>')
+_n = (AQUI / "404.html").read_text(encoding="utf-8").replace('content="index,follow"', 'content="noindex"').replace(f'<link rel="canonical" href="{URL}404.html">', "")
+(AQUI / "404.html").write_text(_n, encoding="utf-8")
+og()
+print("OK", len(HTML) // 1024, "KB")
