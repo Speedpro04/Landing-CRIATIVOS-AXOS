@@ -375,7 +375,7 @@ HTML = f"""<!doctype html>
 <a class="btn" href="{ZAP_GERAL}" rel="noopener">{ico("zap")}Chamar no WhatsApp</a></div></section>
 </main>
 
-<footer><div class="w"><span>Axos Hub · CNPJ 26998571000150 · Criativos · Pindamonhangaba, atendimento online para todo o Brasil</span>
+<footer><div class="w"><span>Axos Hub · CNPJ 26998571000150 · Criativos · Pindamonhangaba, atendimento online para todo o Brasil<br>Contato: <a href="mailto:criativos@axoshub.com">criativos@axoshub.com</a> · WhatsApp (12) 99758-8791</span>
 <span>Narração com voz de IA. Imagens dos exemplos são ilustrativas. <a href="privacidade.html">Política de Privacidade</a> · <a href="termos.html">Termos de Uso</a> · <a href="https://axoshub.com/">axoshub.com</a></span></div></footer>
 <div class="fix"><a class="btn" href="{ZAP_GERAL}" rel="noopener">{ico("zap")}Quero ver um exemplo</a></div>
 <script>{JS}</script></body></html>"""
