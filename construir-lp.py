@@ -351,10 +351,7 @@ HTML = f"""<!doctype html>
 <div class="ni rv">{ico("mais")}<h3>E outros negócios</h3><p>Hamburgueria, restaurante, barbearia, pet shop. Pergunte pelo seu.</p></div></div>
 </div></section>
 
-<section id="faq"><div class="w"><div style="text-align:center"><span class="k">Dúvidas frequentes</span><h2 class="rv">Dúvidas sobre criar criativos para redes sociais e <em>anúncios</em></h2></div>
-<div class="faq">{faq_html()}</div></div></section>
-
-<section id="pacote" class="alt"><div class="w"><div style="text-align:center"><span class="k">Pacotes e valores</span><h2 class="rv">Pacote de criativos para anúncios: escolha quantos vídeos vêm <em>todo mês</em></h2></div>
+<section id="pacote"><div class="w"><div style="text-align:center"><span class="k">Pacotes e valores</span><h2 class="rv">Pacote de criativos para anúncios: escolha quantos vídeos vêm <em>todo mês</em></h2></div>
 <div class="pacs">
 <div class="pac rv"><h3>4 vídeos</h3><p class="pv">R$ 247<small> por mês</small></p><p style="color:var(--muted)">R$ 61,75 por vídeo. 1 vídeo por semana.</p>
 <ul><li>{ico("check")}Roteiro e legenda prontos para postar</li><li>{ico("check")}Vídeo vertical de 25 a 40 s, 1080x1920</li><li>{ico("check")}Narração com voz de IA</li><li>{ico("check")}Entrega toda quinta-feira</li></ul>
@@ -367,6 +364,9 @@ HTML = f"""<!doctype html>
 <a class="btn o" href="{ZAP_GERAL}" rel="noopener">Quero o de 8</a></div></div>
 <p class="pnota">Vídeo extra ou refeito depois de entregue: R$ 80,00 por vídeo. Pagamento do mês adiantado. Preço e informações do vídeo são sempre conferidos por você antes de publicar.</p>
 </div></section>
+
+<section id="faq" class="alt"><div class="w"><div style="text-align:center"><span class="k">Dúvidas frequentes</span><h2 class="rv">Dúvidas sobre criar criativos para redes sociais e <em>anúncios</em></h2></div>
+<div class="faq">{faq_html()}</div></div></section>
 
 <section class="fim"><div class="w"><h2 class="rv">Sua oferta da semana já pode virar <em>criativo</em></h2>
 <p class="lead">Chame no WhatsApp, diga o seu segmento e veja um exemplo antes de decidir.</p>
