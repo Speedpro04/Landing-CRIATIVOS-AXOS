@@ -12,7 +12,7 @@ PRIVACIDADE = f"""
 <p class="lead">Esta política explica como a {EMPRESA} (CNPJ {CNPJ}) trata dados pessoais ao operar a página criativos.axoshub.com e o serviço de vídeos semanais, de acordo com a Lei Geral de Proteção de Dados (Lei 13.709/2018, a LGPD). Última atualização: {DATA}.</p>
 
 <h2>1. Quem é o controlador</h2>
-<p>A {EMPRESA}, CNPJ {CNPJ}, Pindamonhangaba (SP), decide como os dados descritos aqui são usados. Contato para assuntos de privacidade: WhatsApp {ZAP_TXT} ou [e-mail de privacidade a definir]. Encarregado (DPO): [nome e contato a definir].</p>
+<p>A {EMPRESA}, CNPJ {CNPJ}, Pindamonhangaba (SP), decide como os dados descritos aqui são usados. Contato para assuntos de privacidade: WhatsApp {ZAP_TXT} ou privacidade@axoshub.com. Encarregado (DPO): [nome e contato a definir].</p>
 
 <h2>2. Quais dados tratamos</h2>
 <h3>Ao visitar a página</h3>

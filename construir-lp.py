@@ -16,9 +16,9 @@ URL = "https://criativos.axoshub.com/"
 ZAP = "5512997588791"
 PRECO = ""  # ex.: "R$ 297 por mês (valor de lançamento)". Vazio = "fale no WhatsApp".
 
-TITULO = "Vídeos Semanais para Redes Sociais | Axos Hub Criativos"
-DESC = ("Pacote de 4 vídeos por mês para Instagram e TikTok, com a oferta da semana. "
-        "Para imobiliárias, docerias, clínicas de estética e marcenarias. Entrega toda quinta.")
+TITULO = "Criativos para Redes Sociais e Anúncios | Axos Hub"
+DESC = ("Serviço de criação de criativos para anúncios e redes sociais: 4 vídeos por mês com a sua "
+        "oferta da semana, prontos para tráfego pago. Entrega toda quinta.")
 
 
 def zap(texto):
@@ -58,6 +58,24 @@ FAQ = [
      "Quem responde pela publicidade é a clínica, e pedimos o registro do responsável técnico no briefing."),
     ("Como eu começo?",
      "Chame no WhatsApp, peça um exemplo para o seu segmento e preencha o briefing em PDF. Depois do pagamento do mês, a produção começa na semana seguinte."),
+]
+
+
+FAQ[0:0] = [("O que é um serviço de criação de criativos para anúncios?",
+             "É quando um estúdio cria, para você, os vídeos e as peças que vão nos seus anúncios e nas suas redes sociais. "
+             "Aqui você manda a oferta da semana e recebe o criativo pronto, em vídeo vertical, para postar ou subir como anúncio.")]
+_i = [q for q, _ in FAQ].index("O que vem no pacote?") + 1
+FAQ[_i:_i] = [
+    ("Os criativos servem para tráfego pago?",
+     "Servem. O formato vertical 1080x1920 é o usado em anúncios de Reels, Stories e TikTok. "
+     "A veiculação, a verba e a aprovação do anúncio pela plataforma ficam com você."),
+    ("Vocês são um gerador de criativos online?",
+     "Não. Não é uma ferramenta automática em que você aperta um botão. É um serviço de criação: nós produzimos o roteiro, a narração e a montagem de cada vídeo com a sua oferta."),
+    ("Vocês são uma agência de criativos para anúncios?",
+     "Somos um estúdio da Axos Hub focado em criativos em vídeo. Não gerenciamos campanhas nem a verba de tráfego pago: fazemos o criativo, e você, ou o seu gestor de anúncios, faz a veiculação."),
+    ("Posso comprar criativos prontos ou um pack de criativos editáveis?",
+     "Não vendemos pack genérico de criativos. Cada criativo é feito com a oferta da sua semana. Entregamos o vídeo final em MP4, pronto para postar. "
+     "Arquivos editáveis não fazem parte do pacote descrito aqui, e, se você precisar deles, fale no WhatsApp para combinar."),
 ]
 
 EXEMPLOS = [
@@ -102,7 +120,7 @@ def exemplos_html():
     out = []
     for slug, nicho, desc, dur in EXEMPLOS:
         out.append(f'''<figure class="ex"><div class="tela" data-video="assets/{slug}.mp4">
-<img src="assets/{slug}.jpg" width="540" height="960" loading="lazy" alt="Quadro do vídeo de exemplo: {escape(desc)}">
+<img src="assets/{slug}.jpg" width="540" height="960" loading="lazy" alt="Criativo em vídeo para anúncios e redes sociais, exemplo: {escape(desc)}">
 <button class="pl" type="button" aria-label="Assistir ao vídeo de exemplo: {escape(desc)}">{ico("play")}</button></div>
 <figcaption><b>{escape(nicho)}</b><span>{escape(desc)} · {dur}</span></figcaption></figure>''')
     return "".join(out)
@@ -115,8 +133,8 @@ def artes_html():
 
 JSONLD = json.dumps({"@context": "https://schema.org", "@graph": [
     {"@type": "Organization", "@id": "https://axoshub.com/#org", "name": "Axos Hub", "url": "https://axoshub.com/", "taxID": "26998571000150"},
-    {"@type": "Service", "name": "Vídeos semanais para redes sociais", "provider": {"@id": "https://axoshub.com/#org"},
-     "serviceType": "Produção de vídeos curtos e criativos para redes sociais", "areaServed": {"@type": "Country", "name": "Brasil"},
+    {"@type": "Service", "name": "Serviço de criação de criativos para redes sociais e anúncios", "provider": {"@id": "https://axoshub.com/#org"},
+     "serviceType": "Criação de criativos em vídeo para anúncios, tráfego pago e redes sociais", "areaServed": {"@type": "Country", "name": "Brasil"},
      "audience": {"@type": "BusinessAudience", "audienceType": "Imobiliárias, docerias, clínicas de estética e marcenarias"},
      "description": DESC, "url": URL},
     {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q,
@@ -260,16 +278,16 @@ HTML = f"""<!doctype html>
 
 <main id="topo">
 <section class="hero"><div class="w hg"><div>
-<span class="k">Vídeos curtos para redes sociais</span>
-<h1>Toda semana uma oferta nova. <em>Um vídeo novo para ela.</em></h1>
-<p class="lead">Você manda a oferta da semana na segunda. Na quinta, o vídeo vertical está pronto para o seu Instagram e o TikTok. Para imobiliárias, docerias, clínicas de estética, marcenarias e outros negócios.</p>
+<span class="k">Serviço de criação de criativos</span>
+<h1>Criativos para redes sociais: <em>um vídeo novo toda semana.</em></h1>
+<p class="lead">Criamos criativos para anúncios e redes sociais com a oferta da semana. Você manda na segunda, e na quinta o vídeo vertical está pronto para o seu Instagram, o TikTok e o tráfego pago. Para imobiliárias, docerias, clínicas de estética, marcenarias e outros negócios.</p>
 <div class="ctas"><a class="btn" href="{ZAP_GERAL}" rel="noopener">{ico("zap")}Quero ver um exemplo</a><a class="btn o" href="#exemplos">Ver vídeos prontos</a></div>
 <p class="nota">4 vídeos por mês, 1 por semana. Narração com voz de IA.</p></div>
 <div class="fone"><video src="assets/nautica-yachts-atlas.mp4" poster="assets/nautica-yachts-atlas.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Vídeo vertical de exemplo, sem som"></video>
 <div class="sel">Segunda: você envia<small>Quinta: vídeo pronto</small></div></div></div></section>
 
 <section id="como-funciona" class="alt"><div class="w">
-<span class="k">Como funciona</span><h2 class="rv">Uma rotina simples, <em>toda semana</em></h2>
+<span class="k">Como funciona</span><h2 class="rv">Como funciona o serviço de criação de criativos, <em>toda semana</em></h2>
 <p class="lead rv">Sua oferta muda, e o vídeo muda junto. Sem você ter que entender de edição, roteiro ou narração.</p>
 <div class="passos">
 <div class="card rv"><span class="n">1</span><h3>Segunda: você envia</h3><p>Oferta da semana, preço, condições, fotos e vídeos do seu negócio, até as 12h, por um formulário curto.</p></div>
@@ -278,17 +296,26 @@ HTML = f"""<!doctype html>
 <div class="mes" aria-label="Exemplo de como fica um mês"><div><b>Semana 1</b>Oferta de abertura</div><div><b>Semana 2</b>Produto ou imóvel em destaque</div><div><b>Semana 3</b>Bastidores ou dica</div><div><b>Semana 4</b>Chamada para o contato</div></div>
 </div></section>
 
-<section id="exemplos"><div class="w">
-<div class="cab"><div><span class="k">Exemplos reais</span><h2 class="rv">Vídeos que o estúdio <em>já fez</em></h2></div>
+<section id="estudio"><div class="w">
+<span class="k">Estúdio de criativos</span><h2 class="rv">Estúdio de criativos para anúncios e redes sociais, <em>sem complicação</em></h2>
+<p class="lead rv">Uma alternativa à agência de criativos para anúncios: um pacote com preço combinado, entrega semanal e contrato mensal, sem orçamento novo a cada peça.</p>
+<div class="passos">
+<div class="card rv"><h3>Criar criativos para anúncios</h3><p>Roteiro, narração, legenda e montagem de cada vídeo, feitos com a oferta que você mandar.</p></div>
+<div class="card rv"><h3>Criativos para tráfego pago</h3><p>Vídeo vertical 1080x1920, no formato dos anúncios de Reels, Stories e TikTok. Você sobe a campanha, e nós fazemos o criativo.</p></div>
+<div class="card rv"><h3>Serviço de criação de criativos, sem agência</h3><p>Pacote de 4 vídeos por mês, 1 por semana, com prazo fixo de entrega na quinta-feira.</p></div></div>
+</div></section>
+
+<section id="exemplos" class="alt"><div class="w">
+<div class="cab"><div><span class="k">Exemplos reais</span><h2 class="rv">Criativos para anúncios e redes sociais que o estúdio <em>já fez</em></h2></div>
 <a class="btn o" href="{ZAP_GERAL}" rel="noopener">Quero um para o meu segmento</a></div>
 <div class="trilho" role="list">{exemplos_html()}</div>
 <div class="artes">{artes_html()}</div>
 <p class="aviso">Exemplos dos produtos da própria Axos Hub e de parceiros, mostrando o estilo de edição. Imagens ilustrativas e narração com voz gerada por IA. Nenhum exemplo é depoimento de cliente.</p>
 </div></section>
 
-<section id="imobiliarias" class="alt"><div class="w imob"><div>
+<section id="imobiliarias"><div class="w imob"><div>
 <span class="k">Para imobiliárias e corretores</span>
-<h2 class="rv">Um imóvel em destaque <em>por semana</em>, um vídeo para cada um</h2>
+<h2 class="rv">Criativos para imobiliárias: um imóvel em destaque <em>por semana</em>, um vídeo para cada um</h2>
 <p class="lead rv" style="margin-top:20px">Quem vende imóvel precisa de conteúdo todo dia, e o imóvel em destaque muda toda semana. O vídeo mostra o imóvel que está disponível agora, com os dados que você informar.</p>
 <ul class="lista">
 <li>{ico("check")}<div>Você envia fotos e vídeos do imóvel, valor e condições. <span>O valor vai como você escreveu.</span></div></li>
@@ -300,26 +327,26 @@ HTML = f"""<!doctype html>
 <ul class="lista" style="margin:10px 0 0"><li>{ico("cal")}Imóvel em destaque e bairro</li><li>{ico("cal")}Valor e condições de pagamento</li><li>{ico("cal")}Fotos e vídeos do imóvel</li><li>{ico("cal")}CRECI e contato da chamada</li><li>{ico("cal")}Algo que não pode aparecer</li></ul></div>
 </div></section>
 
-<section id="nichos"><div class="w">
-<span class="k">Para quem é</span><h2 class="rv">Negócios que têm <em>oferta nova</em> toda semana</h2>
+<section id="nichos" class="alt"><div class="w">
+<span class="k">Para quem é</span><h2 class="rv">Criativos para negócios que têm <em>oferta nova</em> toda semana</h2>
 <div class="nichos">
-<div class="ni d rv">{ico("imob")}<h3>Imobiliárias</h3><p>Imóvel em destaque, lançamento e plantão de vendas.</p></div>
-<div class="ni rv">{ico("doce")}<h3>Docerias</h3><p>Produto da semana, encomendas e datas como Páscoa e Natal.</p></div>
-<div class="ni rv">{ico("estetica")}<h3>Clínicas de estética</h3><p>Divulgação de serviço, seguindo as regras do conselho.</p></div>
-<div class="ni rv">{ico("marcenaria")}<h3>Marcenarias</h3><p>Projeto entregue, ambiente do mês e chamada para orçamento.</p></div>
-<div class="ni rv">{ico("mais")}<h3>E outros</h3><p>Hamburgueria, restaurante, barbearia, pet shop. Pergunte pelo seu.</p></div></div>
+<div class="ni d rv">{ico("imob")}<h3>Criativos para imobiliárias</h3><p>Imóvel em destaque, lançamento e plantão de vendas.</p></div>
+<div class="ni rv">{ico("doce")}<h3>Criativos para docerias</h3><p>Produto da semana, encomendas e datas como Páscoa e Natal.</p></div>
+<div class="ni rv">{ico("estetica")}<h3>Criativos para clínicas de estética</h3><p>Divulgação de serviço, seguindo as regras do conselho.</p></div>
+<div class="ni rv">{ico("marcenaria")}<h3>Criativos para marcenarias</h3><p>Projeto entregue, ambiente do mês e chamada para orçamento.</p></div>
+<div class="ni rv">{ico("mais")}<h3>E outros negócios</h3><p>Hamburgueria, restaurante, barbearia, pet shop. Pergunte pelo seu.</p></div></div>
 </div></section>
 
-<section id="pacote" class="alt"><div class="w"><div style="text-align:center"><span class="k">O pacote</span><h2 class="rv">Tudo o que vem <em>todo mês</em></h2></div>
+<section id="pacote"><div class="w"><div style="text-align:center"><span class="k">O pacote</span><h2 class="rv">Pacote de criativos para anúncios: tudo o que vem <em>todo mês</em></h2></div>
 <div class="pac rv"><h3>4 vídeos por mês</h3><p style="color:var(--muted)">1 por semana, sempre com a oferta da semana.</p>
 <ul><li>{ico("check")}Roteiro e legenda prontos para postar</li><li>{ico("check")}Vídeo vertical de 25 a 40 segundos, 1080x1920</li><li>{ico("check")}Narração com voz de IA e legenda na tela</li><li>{ico("check")}Entrega toda quinta-feira</li><li>{ico("check")}Vídeo extra ou refeito depois de entregue: R$ 80,00 por vídeo</li></ul>
 {PRECO_HTML}<p style="color:var(--muted);font-size:.88rem;margin-bottom:24px">Pagamento do mês adiantado. Preço e informações do vídeo são sempre conferidos por você antes de publicar.</p>
 <a class="btn" href="{ZAP_GERAL}" rel="noopener">{ico("zap")}Pedir meu exemplo no WhatsApp</a></div></div></section>
 
-<section id="faq"><div class="w"><div style="text-align:center"><span class="k">Dúvidas frequentes</span><h2 class="rv">Antes de <em>começar</em></h2></div>
+<section id="faq" class="alt"><div class="w"><div style="text-align:center"><span class="k">Dúvidas frequentes</span><h2 class="rv">Dúvidas sobre criar criativos para redes sociais e <em>anúncios</em></h2></div>
 <div class="faq">{faq_html()}</div></div></section>
 
-<section class="fim alt"><div class="w"><h2 class="rv">Sua oferta da semana já pode virar <em>vídeo</em></h2>
+<section class="fim"><div class="w"><h2 class="rv">Sua oferta da semana já pode virar <em>criativo</em></h2>
 <p class="lead">Chame no WhatsApp, diga o seu segmento e veja um exemplo antes de decidir.</p>
 <a class="btn" href="{ZAP_GERAL}" rel="noopener">{ico("zap")}Chamar no WhatsApp</a></div></section>
 </main>
